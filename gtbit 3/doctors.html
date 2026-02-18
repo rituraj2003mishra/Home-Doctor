@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home-Doctor - Find Doctors</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="bg-blue-600 text-white p-1.5 rounded-lg"><i class="fa-solid fa-heart-pulse"></i></div>
+                <span class="font-bold text-lg text-blue-900">Home-Doctor</span>
+            </a>
+            <div class="flex items-center gap-3">
+                <div class="text-sm text-right hidden sm:block">
+                    <p class="font-bold text-gray-900">Live in Delhi</p>
+                    <p class="text-xs text-green-600"><i class="fa-solid fa-circle text-[10px] animate-pulse"></i> 142 Doctors Online</p>
+                </div>
+                <img src="https://ui-avatars.com/api/?name=User&background=0D8ABC&color=fff" class="h-9 w-9 rounded-full border-2 border-white shadow-sm">
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        
+        <div class="flex flex-col sm:flex-row justify-between items-end mb-8 gap-4">
+            <div>
+                <h2 class="text-2xl font-bold text-gray-900">Find a Doctor</h2>
+                <p class="text-gray-500 text-sm">Book a live token or a quick video consult.</p>
+            </div>
+            <div class="flex gap-2 bg-white p-1 rounded-lg shadow-sm border">
+                <button class="px-4 py-1.5 bg-blue-100 text-blue-700 rounded-md text-sm font-bold">General</button>
+                <button class="px-4 py-1.5 text-gray-500 hover:bg-gray-50 rounded-md text-sm font-medium">Dental</button>
+                <button class="px-4 py-1.5 text-gray-500 hover:bg-gray-50 rounded-md text-sm font-medium">Child</button>
+            </div>
+        </div>
+
+        <div id="doctor-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            </div>
+
+    </main>
+
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-gray-900 bg-opacity-50 transition-opacity backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="flex items-center justify-center min-h-screen px-4">
+            <div class="bg-white rounded-2xl shadow-xl max-w-md w-full overflow-hidden transform transition-all">
+                
+                <div class="bg-blue-600 p-6 text-white">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-bold" id="modal-doc-name">Dr. Name</h3>
+                            <p class="text-blue-100 text-sm" id="modal-doc-spec">Specialist</p>
+                        </div>
+                        <button onclick="closeModal()" class="text-blue-200 hover:text-white"><i class="fa-solid fa-times text-xl"></i></button>
+                    </div>
+                </div>
+
+                <div class="p-6">
+                    <div id="booking-options">
+                        <label class="block mb-3 cursor-pointer">
+                            <input type="radio" name="mode" value="offline" class="peer hidden" checked onchange="toggleMode('offline')">
+                            <div class="p-4 rounded-xl border-2 border-blue-100 bg-blue-50 peer-checked:border-blue-600 peer-checked:bg-blue-50 transition-all flex justify-between items-center">
+                                <div class="flex items-center gap-3">
+                                    <div class="bg-white p-2 rounded-full text-blue-600 shadow-sm"><i class="fa-solid fa-person-walking"></i></div>
+                                    <div>
+                                        <p class="font-bold text-gray-900">Visit Clinic (Offline)</p>
+                                        <p class="text-xs text-gray-500">Live Token: #<span id="modal-live-token">12</span></p>
+                                    </div>
+                                </div>
+                                <span class="font-bold text-gray-900">₹300</span>
+                            </div>
+                        </label>
+
+                        <label class="block mb-6 cursor-pointer">
+                            <input type="radio" name="mode" value="video" class="peer hidden" onchange="toggleMode('video')">
+                            <div class="p-4 rounded-xl border-2 border-gray-100 peer-checked:border-green-500 peer-checked:bg-green-50 transition-all flex justify-between items-center">
+                                <div class="flex items-center gap-3">
+                                    <div class="bg-white p-2 rounded-full text-green-600 shadow-sm"><i class="fa-solid fa-video"></i></div>
+                                    <div>
+                                        <p class="font-bold text-gray-900">Video Consult</p>
+                                        <p class="text-xs text-gray-500">Available in ~15 mins</p>
+                                    </div>
+                                </div>
+                                <span class="font-bold text-gray-900">₹100</span>
+                            </div>
+                        </label>
+
+                        <button onclick="confirmBooking()" class="w-full bg-blue-600 text-white py-3 rounded-xl font-bold hover:bg-blue-700 shadow-lg shadow-blue-200 transition">
+                            Confirm & Pay
+                        </button>
+                    </div>
+
+                    <div id="booking-success" class="hidden text-center py-4">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 text-green-600 text-3xl animate-bounce">
+                            <i class="fa-solid fa-check"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900">Booking Confirmed!</h3>
+                        <p class="text-gray-500 text-sm mb-6">Your token is <span class="font-bold text-gray-900 text-lg">#<span id="user-token">18</span></span></p>
+                        
+                        <div class="bg-gray-900 text-white p-4 rounded-xl text-left mb-4">
+                            <p class="text-xs text-gray-400 uppercase">Live Queue Status</p>
+                            <div class="flex justify-between items-end mt-1">
+                                <div>
+                                    <span class="text-3xl font-mono font-bold text-green-400" id="live-counter">12</span>
+                                    <span class="text-xs text-gray-400">Serving Now</span>
+                                </div>
+                                <div class="text-right">
+                                    <span class="block text-sm">Est. Wait</span>
+                                    <span class="block font-bold">25 Mins</span>
+                                </div>
+                            </div>
+                            <div class="mt-3 w-full bg-gray-700 h-1.5 rounded-full overflow-hidden">
+                                <div class="bg-green-500 h-full w-2/3 animate-pulse"></div>
+                            </div>
+                        </div>
+
+                        <button onclick="simulateQueueMovement()" class="text-xs text-gray-400 underline hover:text-gray-600">Dev: Simulate Queue Movement</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

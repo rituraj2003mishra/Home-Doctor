@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home-Doctor - AI Reports</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-purple-50 text-gray-800">
+
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2">
+                <div class="bg-blue-600 text-white p-1.5 rounded-lg"><i class="fa-solid fa-heart-pulse"></i></div>
+                <span class="font-bold text-lg text-blue-900">Home-Doctor</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-4 py-12">
+        
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-bold text-gray-900">AI Report Analyzer</h1>
+            <p class="text-gray-500 mt-2">Upload a blood test, urine report, or prescription. Our AI summarizes it in seconds.</p>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-xl border border-white overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                
+                <div class="p-8 md:p-12 border-r border-gray-100 flex flex-col justify-center">
+                    <div id="drop-zone" class="border-2 border-dashed border-purple-200 rounded-2xl p-10 text-center hover:bg-purple-50 transition cursor-pointer group" onclick="document.getElementById('file-input').click()">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-cloud-arrow-up text-2xl text-purple-600"></i>
+                        </div>
+                        <h3 class="font-bold text-gray-800">Upload Report</h3>
+                        <p class="text-sm text-gray-400 mt-1">PDF, JPG or PNG</p>
+                        <input type="file" id="file-input" class="hidden" onchange="handleFileUpload()">
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 p-8 md:p-12 relative min-h-[400px]">
+                    
+                    <div id="state-empty" class="absolute inset-0 flex items-center justify-center text-gray-400 text-center p-6">
+                        <div>
+                            <i class="fa-solid fa-microscope text-4xl mb-3 opacity-30"></i>
+                            <p class="text-sm">Analysis results will appear here</p>
+                        </div>
+                    </div>
+
+                    <div id="state-scanning" class="hidden absolute inset-0 bg-white z-10 flex flex-col items-center justify-center scanner-container">
+                        <div class="scanner-bar"></div> <div class="relative z-20 text-center bg-white/80 p-4 rounded-xl backdrop-blur-sm">
+                            <i class="fa-solid fa-circle-notch fa-spin text-purple-600 text-2xl mb-2"></i>
+                            <h3 class="font-bold text-gray-800">Analyzing Biomarkers...</h3>
+                            <p class="text-xs text-gray-500">OCR Extraction in progress</p>
+                        </div>
+                    </div>
+
+                    <div id="state-result" class="hidden h-full flex flex-col">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="font-bold text-gray-900">Analysis Complete</h3>
+                            <span class="bg-red-100 text-red-700 text-[10px] font-bold px-2 py-1 rounded-full uppercase">Attention Needed</span>
+                        </div>
+
+                        <div class="space-y-4 flex-1">
+                            <div class="bg-white p-3 rounded-xl shadow-sm border-l-4 border-green-500">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-500">Hemoglobin</span>
+                                    <span class="font-bold text-gray-900">13.5 g/dL <i class="fa-solid fa-check text-green-500 ml-1"></i></span>
+                                </div>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl shadow-sm border-l-4 border-red-500">
+                                <div class="flex justify-between text-sm">
+                                    <span class="text-gray-500">Platelets</span>
+                                    <span class="font-bold text-red-600">85,000 <i class="fa-solid fa-arrow-down ml-1"></i></span>
+                                </div>
+                                <p class="text-xs text-red-500 mt-1">Below normal range (150k - 450k)</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-6 border-t border-gray-200">
+                            <p class="text-xs text-gray-500 mb-3">AI Suggestion: Low platelet count could indicate viral infection.</p>
+                            <a href="doctors.html" class="block w-full text-center bg-purple-600 text-white py-3 rounded-xl font-bold hover:bg-purple-700 transition">
+                                Consult Doctor (₹150)
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
